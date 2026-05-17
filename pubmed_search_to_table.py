@@ -33,12 +33,16 @@ from email.message import EmailMessage
 import pandas as pd
 from Bio import Entrez
 
+from get_impact_factors import fetch_and_cache
+
 
 def parse_args():
     parser = argparse.ArgumentParser(
         description="Search PubMed and export article metadata to CSV."
     )
-    parser.add_argument("--query", required=True, help="PubMed search string")
+    query_group = parser.add_mutually_exclusive_group(required=True)
+    query_group.add_argument("--query", help="PubMed search string")
+    query_group.add_argument("--query-file", help="Path to a text file containing the PubMed search string")
     parser.add_argument("--searching-name", required=True, help="Short label for this search topic (used in output filenames)")
     parser.add_argument("--max-results", type=int, default=200, help="Max records to retrieve (default: 200)")
     parser.add_argument("--batch-size", type=int, default=100, help="Fetch batch size (default: 100)")
@@ -326,7 +330,14 @@ def main():
     txt_path = os.path.join(strings_dir, f"{stem}.txt")
 
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    original_query = args.query
+
+    if args.query_file:
+        if not os.path.isfile(args.query_file):
+            sys.exit(f"Error: query file not found: {args.query_file}")
+        with open(args.query_file) as f:
+            original_query = f.read().strip()
+    else:
+        original_query = args.query
 
     if args.no_journal_filter:
         final_query = original_query
@@ -346,7 +357,7 @@ def main():
     pmids = search_pubmed(final_query, args.max_results)
 
     columns = [
-        "pmid", "title", "doi", "abstract", "journal",
+        "pmid", "title", "doi", "abstract", "journal", "impact_factor_2yr",
         "publication_date", "year", "authors", "article_type",
         "mesh_terms", "keywords", "pubmed_url", "doi_url",
     ]
@@ -372,7 +383,14 @@ def main():
         if end < total:
             time.sleep(delay)
 
-    df = pd.DataFrame(rows, columns=columns)
+    df = pd.DataFrame(rows)
+
+    print("\nFetching journal impact factors...")
+    journals = set(df["journal"].str.strip().unique())
+    if_map = fetch_and_cache(journals, email=email)
+    df["impact_factor_2yr"] = df["journal"].map(lambda j: if_map.get(j.strip(), ""))
+
+    df = df.reindex(columns=columns)
     df.to_csv(csv_path, index=False)
     print(f"Wrote {len(df)} records to {csv_path}")
 

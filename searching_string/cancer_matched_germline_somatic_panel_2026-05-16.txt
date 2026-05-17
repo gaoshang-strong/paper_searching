@@ -1,0 +1,58 @@
+Original query: (
+  "germline"[Title/Abstract]
+  OR "hereditary"[Title/Abstract]
+  OR "pathogenic variant"[Title/Abstract]
+)
+AND (
+  "somatic mutation"[Title/Abstract]
+  OR "somatic variant"[Title/Abstract]
+  OR "tumor sequencing"[Title/Abstract]
+)
+AND (
+  "paired"[Title/Abstract]
+  OR "matched"[Title/Abstract]
+  OR "tumor-normal"[Title/Abstract]
+  OR "germline and somatic"[Title/Abstract]
+)
+AND (
+  "panel sequencing"[Title/Abstract]
+  OR "targeted sequencing"[Title/Abstract]
+  OR "exome sequencing"[Title/Abstract]
+  OR WES[Title/Abstract]
+)
+AND (
+  "Neoplasms"[Mesh]
+  OR cancer[Title/Abstract]
+  OR tumor[Title/Abstract]
+)
+AND ("2018/01/01"[Date - Publication] : "3000"[Date - Publication])
+NOT review[Publication Type]
+Final query:    (
+  "germline"[Title/Abstract]
+  OR "hereditary"[Title/Abstract]
+  OR "pathogenic variant"[Title/Abstract]
+)
+AND (
+  "somatic mutation"[Title/Abstract]
+  OR "somatic variant"[Title/Abstract]
+  OR "tumor sequencing"[Title/Abstract]
+)
+AND (
+  "paired"[Title/Abstract]
+  OR "matched"[Title/Abstract]
+  OR "tumor-normal"[Title/Abstract]
+  OR "germline and somatic"[Title/Abstract]
+)
+AND (
+  "panel sequencing"[Title/Abstract]
+  OR "targeted sequencing"[Title/Abstract]
+  OR "exome sequencing"[Title/Abstract]
+  OR WES[Title/Abstract]
+)
+AND (
+  "Neoplasms"[Mesh]
+  OR cancer[Title/Abstract]
+  OR tumor[Title/Abstract]
+)
+AND ("2018/01/01"[Date - Publication] : "3000"[Date - Publication])
+NOT review[Publication Type]

@@ -1,0 +1,157 @@
+Nature
+Nature Medicine
+Nature Biotechnology
+Nature Genetics
+Nature Methods
+Nature Immunology
+Nature Cell Biology
+Nature Cancer
+Nature Communications
+Nature Biomedical Engineering
+Nature Structural & Molecular Biology
+Nature Microbiology
+Nature Neuroscience
+Nature Aging
+Nature Metabolism
+Nature Cardiovascular Research
+Nature Chemical Biology
+Nature Protocols
+Nature Machine Intelligence
+Nature Computational Science
+Nature Human Behaviour
+Communications Biology
+Communications Medicine
+
+Science
+Science Translational Medicine
+Science Immunology
+Science Advances
+
+Cell
+Cancer Cell
+Immunity
+Molecular Cell
+Cell Stem Cell
+Developmental Cell
+Cell Metabolism
+Cell Host & Microbe
+Cell Reports
+Cell Reports Medicine
+Cell Reports Methods
+Cell Systems
+Med
+
+The New England Journal of Medicine
+The Lancet
+JAMA
+The BMJ
+Annals of Internal Medicine
+
+The Lancet Oncology
+The Lancet Haematology
+The Lancet Gastroenterology & Hepatology
+The Lancet Respiratory Medicine
+The Lancet Rheumatology
+JAMA Oncology
+JAMA Internal Medicine
+JAMA Dermatology
+
+CA: A Cancer Journal for Clinicians
+Journal of Clinical Oncology
+Annals of Oncology
+Cancer Discovery
+Clinical Cancer Research
+Cancer Research
+Molecular Cancer
+Journal of Hematology & Oncology
+Blood
+Leukemia
+Leukemia & Lymphoma
+Haematologica
+Blood Cancer Discovery
+Blood Advances
+British Journal of Haematology
+
+Cancer Immunology Research
+Journal for ImmunoTherapy of Cancer
+Cancer Immunology, Immunotherapy
+Immuno-Oncology and Technology
+Journal of Immunotherapy Cancer
+OncoImmunology
+Journal of Experimental & Clinical Cancer Research
+Cancer Communications
+Cancer Letters
+Molecular Cancer Therapeutics
+Molecular Oncology
+Oncogene
+British Journal of Cancer
+European Journal of Cancer
+International Journal of Cancer
+Cancers
+BMC Cancer
+npj Precision Oncology
+ESMO Open
+JCO Oncology Practice
+JCO Precision Oncology
+JCO Clinical Cancer Informatics
+Clinical and Translational Medicine
+Signal Transduction and Targeted Therapy
+Theranostics
+Advanced Science
+
+Journal of Experimental Medicine
+Journal of Clinical Investigation
+JCI Insight
+PNAS
+Proceedings of the National Academy of Sciences
+EMBO Journal
+EMBO Molecular Medicine
+eLife
+PLOS Biology
+PLOS Medicine
+PLOS Pathogens
+PLOS Genetics
+PLOS Computational Biology
+
+Annual Review of Immunology
+Trends in Immunology
+Current Opinion in Immunology
+Seminars in Immunology
+Immunological Reviews
+Cellular & Molecular Immunology
+Mucosal Immunology
+Clinical & Translational Immunology
+European Journal of Immunology
+Journal of Immunology
+The Journal of Immunology
+Frontiers in Immunology
+Clinical Immunology
+Immunology
+Immunology Letters
+Innate Immunity
+Cytokine
+Cytokine & Growth Factor Reviews
+
+Journal of Allergy and Clinical Immunology
+Allergy
+Clinical Reviews in Allergy & Immunology
+The Journal of Allergy and Clinical Immunology: In Practice
+
+Genome Biology
+Genome Medicine
+Nucleic Acids Research
+Briefings in Bioinformatics
+Bioinformatics
+PLOS Computational Biology
+Cell Genomics
+npj Genomic Medicine
+Human Molecular Genetics
+American Journal of Human Genetics
+
+Nature Biotechnology
+Nature Methods
+Genome Research
+Molecular Systems Biology
+Cell Reports Methods
+Patterns
+iScience

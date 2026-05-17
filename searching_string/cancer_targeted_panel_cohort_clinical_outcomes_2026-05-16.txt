@@ -1,0 +1,76 @@
+Original query: (
+  "targeted sequencing"[Title/Abstract]
+  OR "targeted panel"[Title/Abstract]
+  OR "panel sequencing"[Title/Abstract]
+  OR "next-generation sequencing"[Title/Abstract]
+  OR "NGS panel"[Title/Abstract]
+  OR "MSK-IMPACT"[Title/Abstract]
+  OR "FoundationOne"[Title/Abstract]
+)
+AND (
+  "somatic mutation"[Title/Abstract]
+  OR "somatic variant"[Title/Abstract]
+  OR "tumor mutation"[Title/Abstract]
+  OR "genomic profiling"[Title/Abstract]
+)
+AND (
+  "tumor mutational burden"[Title/Abstract]
+  OR TMB[Title/Abstract]
+  OR "microsatellite instability"[Title/Abstract]
+  OR MSI[Title/Abstract]
+  OR "mismatch repair"[Title/Abstract]
+)
+AND (
+  "clinical outcome"[Title/Abstract]
+  OR "overall survival"[Title/Abstract]
+  OR "treatment response"[Title/Abstract]
+  OR "pathological response"[Title/Abstract]
+  OR "real-world"[Title/Abstract]
+  OR cohort[Title/Abstract]
+)
+AND (
+  "Neoplasms"[Mesh]
+  OR cancer[Title/Abstract]
+  OR tumor[Title/Abstract]
+  OR carcinoma[Title/Abstract]
+)
+AND ("2018/01/01"[Date - Publication] : "3000"[Date - Publication])
+NOT review[Publication Type]
+Final query:    (
+  "targeted sequencing"[Title/Abstract]
+  OR "targeted panel"[Title/Abstract]
+  OR "panel sequencing"[Title/Abstract]
+  OR "next-generation sequencing"[Title/Abstract]
+  OR "NGS panel"[Title/Abstract]
+  OR "MSK-IMPACT"[Title/Abstract]
+  OR "FoundationOne"[Title/Abstract]
+)
+AND (
+  "somatic mutation"[Title/Abstract]
+  OR "somatic variant"[Title/Abstract]
+  OR "tumor mutation"[Title/Abstract]
+  OR "genomic profiling"[Title/Abstract]
+)
+AND (
+  "tumor mutational burden"[Title/Abstract]
+  OR TMB[Title/Abstract]
+  OR "microsatellite instability"[Title/Abstract]
+  OR MSI[Title/Abstract]
+  OR "mismatch repair"[Title/Abstract]
+)
+AND (
+  "clinical outcome"[Title/Abstract]
+  OR "overall survival"[Title/Abstract]
+  OR "treatment response"[Title/Abstract]
+  OR "pathological response"[Title/Abstract]
+  OR "real-world"[Title/Abstract]
+  OR cohort[Title/Abstract]
+)
+AND (
+  "Neoplasms"[Mesh]
+  OR cancer[Title/Abstract]
+  OR tumor[Title/Abstract]
+  OR carcinoma[Title/Abstract]
+)
+AND ("2018/01/01"[Date - Publication] : "3000"[Date - Publication])
+NOT review[Publication Type]
