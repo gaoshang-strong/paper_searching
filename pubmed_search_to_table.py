@@ -33,8 +33,6 @@ from email.message import EmailMessage
 import pandas as pd
 from Bio import Entrez
 
-from get_impact_factors import fetch_and_cache
-
 
 def parse_args():
     parser = argparse.ArgumentParser(
@@ -357,7 +355,7 @@ def main():
     pmids = search_pubmed(final_query, args.max_results)
 
     columns = [
-        "pmid", "title", "doi", "abstract", "journal", "impact_factor_2yr",
+        "pmid", "title", "doi", "abstract", "journal",
         "publication_date", "year", "authors", "article_type",
         "mesh_terms", "keywords", "pubmed_url", "doi_url",
     ]
@@ -384,12 +382,6 @@ def main():
             time.sleep(delay)
 
     df = pd.DataFrame(rows)
-
-    print("\nFetching journal impact factors...")
-    journals = set(df["journal"].str.strip().unique())
-    if_map = fetch_and_cache(journals, email=email)
-    df["impact_factor_2yr"] = df["journal"].map(lambda j: if_map.get(j.strip(), ""))
-
     df = df.reindex(columns=columns)
     df.to_csv(csv_path, index=False)
     print(f"Wrote {len(df)} records to {csv_path}")

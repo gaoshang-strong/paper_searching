@@ -229,10 +229,6 @@ def main():
 
     df_annotated = pd.concat([df_with, df_without], ignore_index=True)
 
-    # Drop impact_factor_2yr — sourced from OpenAlex which does not report official JIF
-    if "impact_factor_2yr" in df_annotated.columns:
-        df_annotated = df_annotated.drop(columns=["impact_factor_2yr"])
-
     stem = args.csv.removesuffix(".csv")
     slug = goal_to_slug(args.goal)
     out_dir = "filtered_tables"

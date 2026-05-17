@@ -1,0 +1,266 @@
+# =============================================================================
+# Paper Search Strategy Template
+# =============================================================================
+#
+# PURPOSE
+#   This file drives the entire paper-searching pipeline:
+#     1. PubMed search  (search.pubmed_query)
+#     2. Relevance filter  (filter.relevance_goal)
+#     3. Structured extraction + scoring  (extraction.fields + scoring.weights)
+#     4. Summary report generation  (output)
+#
+# HOW TO USE
+#   1. Copy this file to strategies/<your_study_name>.yaml
+#   2. Discuss each section with Claude — provide your study background and
+#      research questions. Claude will propose content; you review and revise
+#      until satisfied.
+#   3. Run the pipeline:
+#        python run_pipeline.py --strategy strategies/<your_study_name>.yaml
+#
+# CONVENTIONS
+#   - All text values passed to the AI are used verbatim — be precise.
+#   - Scoring fields must be named score_* and use an integer 0–3 scale.
+#   - Leave a field blank ("") if you are unsure — discuss it with Claude first.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# STUDY METADATA
+# -----------------------------------------------------------------------------
+study:
+  name: ""
+  # Short label used in output filenames. No spaces. Use underscores.
+  # Examples: "gastric_immunotherapy", "GWAS_blood_pressure", "scRNA_lung_atlas"
+
+  description: ""
+  # One sentence summarising this search. Used in report headers.
+  # Example: "Search for targeted panel sequencing studies in gastric cancer with clinical outcomes."
+
+
+# -----------------------------------------------------------------------------
+# SCENARIO
+# -----------------------------------------------------------------------------
+# The scenario is the most important section. It is passed verbatim to the AI
+# as context for filtering, extraction, and scoring. A well-written scenario
+# produces much better results than a vague one.
+#
+# What to include:
+#   - Study type (cohort, trial, meta-analysis, computational, etc.)
+#   - Subject / disease area
+#   - Data types available (sequencing, imaging, EHR, multi-omics, etc.)
+#   - Sample characteristics (size, tissue, population)
+#   - Key variables and clinical endpoints
+#   - Planned analyses or research objectives
+#
+# Aim for 4–8 sentences. Be specific — numbers, assay names, and
+# analysis types help the AI judge similarity accurately.
+# -----------------------------------------------------------------------------
+scenario: |
+  <Replace this with a detailed description of your study or dataset.>
+
+
+# -----------------------------------------------------------------------------
+# RESEARCH QUESTIONS
+# -----------------------------------------------------------------------------
+# List the specific questions this literature search should help answer.
+# These guide what "relevant" means and what information to extract.
+# Aim for 3–6 questions.
+#
+# Examples (replace with your own):
+#   - "What cohort sizes and sequencing platforms are used in similar studies?"
+#   - "Which statistical or computational methods are applied to this type of data?"
+#   - "What clinical endpoints or biomarkers are commonly reported?"
+#   - "What are the main findings and effect sizes in comparable studies?"
+# -----------------------------------------------------------------------------
+research_questions:
+  - ""
+  - ""
+  - ""
+
+
+# -----------------------------------------------------------------------------
+# PUBMED SEARCH
+# -----------------------------------------------------------------------------
+search:
+  pubmed_query: |
+    <Claude will generate this from the scenario and research questions.>
+  #
+  # Design principles for the query:
+  #   - AIM FOR HIGH RECALL — it is better to retrieve 500 papers and filter
+  #     50 than to miss relevant papers at the search stage.
+  #   - Use MeSH terms for the main concept + free-text synonyms as fallback:
+  #       ("Disease X"[Mesh] OR "disease x"[tiab] OR "alternative name"[tiab])
+  #   - Combine multiple concepts with AND; use OR for synonyms.
+  #   - Add a date range only if recency is important:
+  #       AND ("2015/01/01"[Date - Publication] : "3000"[Date - Publication])
+  #   - Avoid highly specific terms that would reduce recall.
+
+  max_results: 500
+  # How many records to retrieve. Adjust based on topic breadth:
+  #   Narrow / well-defined topic  →  100–300
+  #   Broad / multi-concept topic  →  500–1000
+
+  use_journal_filter: false
+  # true  = restrict to journals in high_impact_journal.txt (higher precision,
+  #         lower recall — use only if you specifically want top-tier journals)
+  # false = search all journals (recommended — use scoring to rank by quality)
+
+
+# -----------------------------------------------------------------------------
+# RELEVANCE FILTER
+# -----------------------------------------------------------------------------
+# A fast binary pass before the expensive extraction step.
+# Papers that fail this filter are excluded entirely.
+# Keep this INCLUSIVE — err on the side of keeping papers.
+# Use the scoring step (below) to separate great from mediocre.
+# -----------------------------------------------------------------------------
+filter:
+  relevance_goal: ""
+  # One sentence: what makes a paper worth extracting information from?
+  # Example: "Studies that report original data on [topic] in human subjects."
+
+  min_confidence: 1
+  # AI confidence threshold to pass the filter.
+  #   1 = possibly relevant  (maximum recall — recommended starting point)
+  #   2 = likely relevant     (moderate precision)
+  #   3 = clearly relevant    (high precision, may miss edge cases)
+
+
+# -----------------------------------------------------------------------------
+# EXTRACTION SCHEMA
+# -----------------------------------------------------------------------------
+# Defines what structured information to extract from each abstract.
+#
+# FIELD TYPES
+#   string      A short text value.
+#   int|null    An integer, or null if not reported in the abstract.
+#   bool        true / false.
+#   array       A list of short text items (serialised as semicolons in CSV).
+#
+# FIELD DESCRIPTIONS
+#   The description is shown verbatim to the AI — be precise and give examples.
+#   For string and array fields, list the expected vocabulary when possible.
+#   For bool fields, state exactly what makes the answer true.
+#   For scoring fields (score_*), provide a 0–3 rubric (see examples below).
+#
+# DESIGN GUIDELINES
+#   - Include 3–5 descriptive fields: what the paper is about.
+#   - Include 3–5 scoring fields (score_*): how similar it is to your scenario.
+#   - The AI also returns two fixed fields for every paper (no config needed):
+#       similar_to_scenario (bool)  — overall judgment of similarity
+#       reason              (string) — one sentence explanation
+#
+# SCORING RUBRIC FORMAT (for score_* fields)
+#   Score 0 = no similarity / completely unrelated
+#   Score 1 = weak or partial match
+#   Score 2 = moderate match
+#   Score 3 = strong match — closely resembles the scenario
+#   Tailor the rubric so that a score of 3 describes a paper you would
+#   consider an ideal reference for your own work.
+# -----------------------------------------------------------------------------
+extraction:
+  fields:
+    # --- Descriptive fields (what the paper is about) ---
+
+    - name: study_type
+      type: string
+      description: >
+        Type of study design. One of: "cohort", "case-control", "randomised trial",
+        "meta-analysis", "systematic review", "computational", "method development", "other".
+
+    - name: sample_size
+      type: "int|null"
+      description: >
+        Number of subjects, patients, or samples analysed. Report null if not stated
+        in the title or abstract.
+
+    - name: data_types
+      type: array
+      description: >
+        Data modalities used in the study. List all that apply, e.g.
+        ["WES", "RNA-seq", "clinical outcomes", "imaging", "proteomics"].
+
+    - name: key_findings
+      type: array
+      description: >
+        2–3 key results from the abstract. Each item should be a concise sentence
+        capturing a quantitative or qualitative finding, e.g.
+        ["Method X improved accuracy by 15% over baseline",
+         "Biomarker Y was associated with outcome Z (HR 0.6, p=0.01)"].
+
+    # --- Scoring fields (how similar the paper is to your scenario) ---
+    # Rename, add, or remove dimensions to match your study.
+    # Every score_* field listed here must also appear in scoring.weights below.
+
+    - name: score_topic_relevance
+      type: "int 0-3"
+      description: |
+        How closely the paper's subject matter matches the research scenario.
+        0 = unrelated topic
+        1 = adjacent field or partial overlap
+        2 = same broad topic area
+        3 = directly addresses the same disease, population, or question as the scenario
+
+    - name: score_data_similarity
+      type: "int 0-3"
+      description: |
+        How similar the paper's data types and study design are to the scenario.
+        0 = completely different data or design
+        1 = one overlapping data type or design element
+        2 = two or more overlapping elements
+        3 = data types, study design, and sample characteristics closely match the scenario
+
+    - name: score_method_overlap
+      type: "int 0-3"
+      description: |
+        Overlap between the paper's analytical methods and the planned analyses
+        described in the scenario.
+        0 = no overlap
+        1 = one overlapping analysis type
+        2 = two or three overlapping analysis types
+        3 = four or more overlapping analysis types
+
+
+# -----------------------------------------------------------------------------
+# SCORING WEIGHTS
+# -----------------------------------------------------------------------------
+# Controls how the per-dimension scores are combined into a single
+# similarity score (0–10).
+#
+# Formula:  similarity_score = sum(score_* × weight) / max_possible × 10
+#
+# Higher weight = more important to your study.
+# Every score_* field in extraction.fields must appear here.
+# Weights are relative — only the ratios matter, not the absolute values.
+#
+# Example reasoning:
+#   If data similarity is the most critical factor, give it the highest weight.
+#   If method overlap is a nice-to-have, give it a lower weight.
+# -----------------------------------------------------------------------------
+scoring:
+  weights:
+    score_topic_relevance: 2
+    score_data_similarity: 3
+    score_method_overlap:  1
+
+
+# -----------------------------------------------------------------------------
+# OUTPUT
+# -----------------------------------------------------------------------------
+output:
+  top_n: 30
+  # Number of top-ranked papers to feature in the summary markdown report.
+  # All papers are saved in the CSV; this controls the report length.
+
+  summary_fields:
+    # Fields to display in the ranked table in the summary markdown.
+    # The rank, title, journal, year, similarity_score, and pubmed_url columns
+    # are always included. Add any extraction field names here.
+    - study_type
+    - sample_size
+    - data_types
+    - score_topic_relevance
+    - score_data_similarity
+    - score_method_overlap
+    - similar_to_scenario
+    - reason
